@@ -43,6 +43,7 @@ RegisterNetEvent('hospital:client:ambulanceAlert', function(coords, text)
         SetBlipAlpha(blip2, transG)
         if transG == 0 then
             RemoveBlip(blip)
+            RemoveBlip(blip2)
             return
         end
     end
