@@ -16,7 +16,7 @@ The default Pillbox locations in `config/shared.lua` need a Pillbox Hill Medical
 - Hospital check-in, billed `checkInCost`, with automatic treatment while fewer than `minForCheckIn` EMS are on duty; otherwise on-duty EMS are paged
 - Hospital beds that players can lie in and that EMS can put patients in (target only)
 - Respawning puts the player in a free bed at the closest hospital (the jail hospital for inmates), bills `checkInCost` and can clear their inventory
-- EMS alerts when a player goes down, when a downed player requests help and through `/911e`
+- EMS alerts when a player goes down or dies, when a downed player requests help and through `/911e`
 
 ## Commands
 - `/911e [message]` - Alert on-duty EMS
