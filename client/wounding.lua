@@ -104,11 +104,18 @@ end)
 local function consumePainKiller()
     painkillerAmount -= 1
     Wait(config.painkillerInterval * 1000)
-    if painkillerAmount > 0 then return end
+    if painkillerAmount > 0 or not OnPainKillers then return end
     painkillerAmount = 0
     OnPainKillers = false
     exports.qbx_medical:EnableDamageEffects()
 end
+
+RegisterNetEvent('QBCore:Client:OnPlayerUnload', function()
+    if not OnPainKillers then return end
+    painkillerAmount = 0
+    OnPainKillers = false
+    exports.qbx_medical:EnableDamageEffects()
+end)
 
 CreateThread(function()
     while true do
