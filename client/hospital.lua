@@ -1,17 +1,19 @@
 local config = require 'config.client'
 local sharedConfig = require 'config.shared'
-local bedObject
 local bedOccupyingData
 local cam
 local hospitalOccupying
 local bedIndexOccupying
+local bedSession = 0
 
 ---Teleports the player to lie down in bed and sets the player's camera.
-local function setBedCam()
+---@param session integer
+local function setBedCam(session)
     DoScreenFadeOut(1000)
 
     while not IsScreenFadedOut() do
         Wait(100)
+        if bedSession ~= session then return end
     end
 
     if IsPedDeadOrDying(cache.ped, true) then
@@ -19,13 +21,16 @@ local function setBedCam()
         NetworkResurrectLocalPlayer(pos.x, pos.y, pos.z, GetEntityHeading(cache.ped), true, false)
     end
 
-    bedObject = GetClosestObjectOfType(bedOccupyingData.coords.x, bedOccupyingData.coords.y, bedOccupyingData.coords.z, 1.0, bedOccupyingData.model, false, false, false)
+    local bedObject = GetClosestObjectOfType(bedOccupyingData.coords.x, bedOccupyingData.coords.y, bedOccupyingData.coords.z, 1.0, bedOccupyingData.model, false, false, false)
     FreezeEntityPosition(bedObject, true)
 
     SetEntityCoords(cache.ped, bedOccupyingData.coords.x, bedOccupyingData.coords.y, bedOccupyingData.coords.z + 0.02, true, true, true, false)
     Wait(500)
+    if bedSession ~= session then return end
     FreezeEntityPosition(cache.ped, true)
 
+    lib.requestAnimDict(InBedDict)
+    if bedSession ~= session then return end
     lib.playAnim(cache.ped, InBedDict, InBedAnim, 8.0, 1.0, -1, 1, 0, false, false, false)
     SetEntityHeading(cache.ped, bedOccupyingData.coords.w)
 
@@ -41,6 +46,7 @@ local function setBedCam()
     DoScreenFadeIn(1000)
 
     Wait(1000)
+    if bedSession ~= session then return end
     FreezeEntityPosition(cache.ped, true)
 end
 
@@ -57,16 +63,20 @@ local function putPlayerInBed(hospitalName, bedIndex, isRevive, skipOpenCheck)
     bedIndexOccupying = bedIndex
     bedOccupyingData = sharedConfig.locations.hospitals[hospitalName].beds[bedIndex]
     IsInHospitalBed = true
+    bedSession += 1
+    local session = bedSession
     exports.qbx_medical:DisableDamageEffects()
     exports.qbx_medical:DisableRespawn()
     CanLeaveBed = false
-    setBedCam()
+    setBedCam(session)
     CreateThread(function()
         Wait(5)
+        if bedSession ~= session then return end
         if isRevive then
             exports.qbx_core:Notify(locale('success.being_helped'), 'success')
             Wait(config.aiHealTimer * 1000)
-            if lib.callback.await('qbx_ambulancejob:server:completeTreatment') then
+            if bedSession ~= session then return end
+            if lib.callback.await('qbx_ambulancejob:server:completeTreatment') and bedSession == session then
                 lib.playAnim(cache.ped, InBedDict, InBedAnim, 8.0, 1.0, -1, 1, 0, false, false, false)
                 CanLeaveBed = true
             end
@@ -251,28 +261,39 @@ else
     end)
 end
 
+---Frees the bed and undoes everything that keeps the player in it.
+local function resetBed()
+    bedSession += 1
+    TriggerServerEvent('qbx_ambulancejob:server:playerLeftBed', hospitalOccupying, bedIndexOccupying)
+    if cam then
+        RenderScriptCams(false, true, 200, true, true)
+        DestroyCam(cam, false)
+        cam = nil
+    end
+
+    hospitalOccupying = nil
+    bedIndexOccupying = nil
+    bedOccupyingData = nil
+    IsInHospitalBed = false
+    if GetResourceState('qbx_medical') ~= 'started' then return end
+    exports.qbx_medical:EnableDamageEffects()
+    exports.qbx_medical:AllowRespawn()
+end
+
 ---Plays animation to get out of bed and resets variables
 local function leaveBed()
+    local session = bedSession
     lib.requestAnimDict('switch@franklin@bed', 10000)
+    if bedSession ~= session or not bedOccupyingData then return end
     FreezeEntityPosition(cache.ped, false)
     SetEntityInvincible(cache.ped, false)
     SetEntityHeading(cache.ped, bedOccupyingData.coords.w + 90)
     TaskPlayAnim(cache.ped, 'switch@franklin@bed', 'sleep_getup_rubeyes', 100.0, 1.0, -1, 8, -1, false, false, false)
     RemoveAnimDict('switch@franklin@bed')
     Wait(4000)
+    if bedSession ~= session then return end
     ClearPedTasks(cache.ped)
-    TriggerServerEvent('qbx_ambulancejob:server:playerLeftBed', hospitalOccupying, bedIndexOccupying)
-    FreezeEntityPosition(bedObject, true)
-    RenderScriptCams(false, true, 200, true, true)
-    DestroyCam(cam, false)
-
-    hospitalOccupying = nil
-    bedIndexOccupying = nil
-    bedObject = nil
-    bedOccupyingData = nil
-    IsInHospitalBed = false
-    exports.qbx_medical:EnableDamageEffects()
-    exports.qbx_medical:AllowRespawn()
+    resetBed()
 
     if QBX.PlayerData.metadata.injail <= 0 then return end
     TriggerEvent('prison:client:Enter', QBX.PlayerData.metadata.injail)
@@ -297,11 +318,14 @@ CreateThread(function()
     end
 end)
 
----Reset player settings that the server is storing
+---Takes the player out of bed at once, so nothing carries over to the next character.
 local function onPlayerUnloaded()
-    if bedIndexOccupying then
-        TriggerServerEvent('qbx_ambulancejob:server:playerLeftBed', hospitalOccupying, bedIndexOccupying)
-    end
+    if not IsInHospitalBed then return end
+    resetBed()
+    lib.hideTextUI()
+    FreezeEntityPosition(cache.ped, false)
+    ClearPedTasks(cache.ped)
+    if IsScreenFadedOut() or IsScreenFadingOut() then DoScreenFadeIn(500) end
 end
 
 RegisterNetEvent('QBCore:Client:OnPlayerUnload', onPlayerUnloaded)
