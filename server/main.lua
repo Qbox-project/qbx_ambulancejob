@@ -1,10 +1,15 @@
 local sharedConfig = require 'config.shared'
 local alertCooldown = 30000
+local requestCooldown = 10000
+local maxAlertLength = 200
 
 ---@alias source number
 
 ---@type table<number, number> time of the last automatic alert about a player
 local lastAlerts = {}
+
+---@type table<string, table<number, number>> time of the last alert per kind and player
+local lastRequests = { help = {}, emergency = {}, laststand = {}, call = {} }
 
 ---@type table<string, true> citizen ids whose current death was already reported
 local reportedDeaths = {}
@@ -41,6 +46,16 @@ local function alertAmbulance(src, text)
 	end
 end
 
+---@param kind string
+---@param src number
+---@return boolean
+local function canRequestAlert(kind, src)
+	local requests, now = lastRequests[kind], GetGameTimer()
+	if requests[src] and now - requests[src] < requestCooldown then return false end
+	requests[src] = now
+	return true
+end
+
 local function registerArmory()
 	for _, armory in pairs(sharedConfig.locations.armory) do
 		exports.ox_inventory:RegisterShop(armory.shopType, armory)
@@ -56,19 +71,22 @@ end
 RegisterNetEvent('hospital:server:ambulanceAlert', function(text)
 	if GetInvokingResource() then return end
 	local src = source
-	alertAmbulance(src, text or locale('info.civ_down'))
+	if not exports.qbx_core:GetPlayer(src) or not canRequestAlert('help', src) then return end
+	alertAmbulance(src, type(text) == 'string' and text:sub(1, maxAlertLength) or locale('info.civ_down'))
 end)
 
 RegisterNetEvent('hospital:server:emergencyAlert', function()
 	if GetInvokingResource() then return end
 	local src = source
 	local player = exports.qbx_core:GetPlayer(src)
+	if not player or not canRequestAlert('emergency', src) then return end
 	alertAmbulance(src, locale('info.ems_down', player.PlayerData.charinfo.lastname))
 end)
 
 RegisterNetEvent('qbx_medical:server:onPlayerLaststand', function()
 	if GetInvokingResource() then return end
 	local src = source
+	if not canRequestAlert('laststand', src) then return end
 	lastAlerts[src] = GetGameTimer()
 	alertAmbulance(src, locale('info.civ_down'))
 end)
@@ -141,6 +159,10 @@ lib.addCommand('911e', {
         {name = 'message', help = locale('info.message_sent'), type = 'longString', optional = true},
     }
 }, function(source, args)
+	if not canRequestAlert('call', source) then
+		exports.qbx_core:Notify(source, locale('info.dr_alert'), 'inform')
+		return
+	end
 	local message = args.message or locale('info.civ_call')
 	local ped = GetPlayerPed(source)
 	local coords = GetEntityCoords(ped)
@@ -244,6 +266,7 @@ end)
 
 AddEventHandler('playerDropped', function()
 	lastAlerts[source] = nil
+	for _, requests in pairs(lastRequests) do requests[source] = nil end
 end)
 
 AddEventHandler('onResourceStart', function(resource)
