@@ -358,12 +358,17 @@ AddEventHandler('onResourceStop', function(resourceName)
 	end
 end)
 
+local function removeSpawnedVehicle(playerId)
+	local vehicle = spawnedVehicles[playerId]
+	if vehicle and DoesEntityExist(vehicle) then DeleteEntity(vehicle) end
+	spawnedVehicles[playerId] = nil
+end
+
+AddEventHandler('qbx_core:server:playerLoggedOut', removeSpawnedVehicle)
+
 AddEventHandler('playerDropped', function()
 	clearPlayerBed(source)
-
-	local vehicle = spawnedVehicles[source]
-	if vehicle and DoesEntityExist(vehicle) then DeleteEntity(vehicle) end
-	spawnedVehicles[source] = nil
+	removeSpawnedVehicle(source)
 	vehiclesSpawning[source] = nil
 end)
 
