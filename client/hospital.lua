@@ -5,6 +5,7 @@ local cam
 local hospitalOccupying
 local bedIndexOccupying
 local bedSession = 0
+local releaseFromBed
 
 ---Teleports the player to lie down in bed and sets the player's camera.
 ---@param session integer
@@ -76,10 +77,17 @@ local function putPlayerInBed(hospitalName, bedIndex, isRevive, skipOpenCheck)
             exports.qbx_core:Notify(locale('success.being_helped'), 'success')
             Wait(config.aiHealTimer * 1000)
             if bedSession ~= session then return end
-            if lib.callback.await('qbx_ambulancejob:server:completeTreatment') and bedSession == session then
+            local treated = lib.callback.await('qbx_ambulancejob:server:completeTreatment')
+            if bedSession ~= session then return end
+            if treated then
                 lib.playAnim(cache.ped, InBedDict, InBedAnim, 8.0, 1.0, -1, 1, 0, false, false, false)
                 CanLeaveBed = true
+                return
             end
+
+            releaseFromBed()
+            -- The respawn already counts as done, so a dead patient needs a new countdown.
+            if exports.qbx_medical:IsDead() then exports.qbx_medical:KillPlayer() end
         else
             CanLeaveBed = true
         end
@@ -319,7 +327,7 @@ CreateThread(function()
 end)
 
 ---Takes the player out of bed at once, so nothing carries over to the next character.
-local function onPlayerUnloaded()
+function releaseFromBed()
     if not IsInHospitalBed then return end
     resetBed()
     lib.hideTextUI()
@@ -328,9 +336,9 @@ local function onPlayerUnloaded()
     if IsScreenFadedOut() or IsScreenFadingOut() then DoScreenFadeIn(500) end
 end
 
-RegisterNetEvent('QBCore:Client:OnPlayerUnload', onPlayerUnloaded)
+RegisterNetEvent('QBCore:Client:OnPlayerUnload', releaseFromBed)
 
 AddEventHandler('onResourceStop', function(resourceName)
     if cache.resource ~= resourceName then return end
-    onPlayerUnloaded()
+    releaseFromBed()
 end)
