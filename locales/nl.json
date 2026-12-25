@@ -30,7 +30,7 @@
         "amb_plate": "AMBU",
         "heli_plate": "LEVEN",
         "status": "Statuscontrole",
-        "is_status": "Is %s",
+        "is_status": "Toestand: %s",
         "healthy": "Je bent weer helemaal gezond!",
         "safe": "Ziekenhuis veilig",
         "ems_alert": "EMS-waarschuwing - %s",

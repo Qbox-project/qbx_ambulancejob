@@ -1,7 +1,7 @@
 {
     "error": {
         "canceled": "Annulé",
-        "impossible": "Action Impossible...",
+        "impossible": "Action impossible...",
         "no_player": "Aucun joueur proche",
         "no_firstaid": "Vous avez besoin d'un kit de premier secours",
         "no_bandage": "Vous avez besoin d'un bandage",
@@ -20,7 +20,7 @@
         "civ_died": "Civil décédé",
         "civ_down": "Civil blessé",
         "civ_call": "Appel Civil",
-        "ems_down": "Doctor %s Down",
+        "ems_down": "Docteur %s à terre",
         "wep_unknown": "Inconnu",
         "respawn_txt": "RÉAPPARAITRE DANS: ~r~%s~s~ SECONDES",
         "respawn_revive": "MAINTENEZ [~r~E~s~] POUR %s SECONDES POUR RÉAPPARAITRE PO $~r~%s~s~",
@@ -30,7 +30,7 @@
         "help_requested": "LES EMS ONT ÉTÉ NOTIFIÉ",
         "amb_plate":  "AMBU",
         "heli_plate":  "LIFE",
-        "status": "Check Status",
+        "status": "Vérifier l'état",
         "is_status": "Est %s",
         "healthy": "Vous êtes maintenant en parfaite santé !",
         "safe": "Coffre de l'hopital",
@@ -65,17 +65,17 @@
         "veh_button": "[E] - Prendre / Ranger un vehicule",
         "elevator_roof": "[E] - Prendre l'ascenseur jusqu'au toit",
         "elevator_main": "[E] - Prendre l'ascenseur",
-        "el_roof": "Take the elevator to the roof",
-        "el_main": "Take the elevator to the main floor",
+        "el_roof": "Prendre l'ascenseur jusqu'au toit",
+        "el_main": "Prendre l'ascenseur jusqu'à l'étage principal",
         "call_doc": "[E] - Appeler un docteur",
         "call": "Appeler",
         "check_in": "[E] - S'hospitaliser",
         "check": "Enregistrement",
         "lie_bed": "[E] - Pour s'allonger dans un lit",
-        "bed": "Lay in bed",
+        "bed": "S'allonger dans le lit",
         "put_bed": "Placer le citoyen dans son lit",
         "bed_out": "[E] - Pour sortir du lit..",
-        "alert": "Alert!"
+        "alert": "Alerte !"
     },
     "progress": {
         "ifaks": "Prend un Kit de Soin Individuel...",

@@ -20,7 +20,7 @@
         "civ_died": "Zivilist verstorben",
         "civ_down": "Zivilist Down",
         "civ_call": "Zivilisten Anruf",
-        "ems_down": "Doctor %s Down",
+        "ems_down": "Arzt %s am Boden",
         "respawn_txt": "Wiederbelebung in: ~r~%s~s~ Sekunden",
         "respawn_revive": "Halte [~r~E~s~] für %s Sekunden um Wiederbelebt zu werden zu Preis von $~r~%s~s~",
         "bleed_out": "Du blutest aus in: ~r~%s~s~ Sekunden",
@@ -51,7 +51,7 @@
     },
     "menu": {
         "amb_vehicles": "Rettungsdienst Fahrzeuge",
-        "status": "Health Status"
+        "status": "Gesundheitszustand"
     },
     "text": {
         "pstash_button": "[E] - Persönliches Fach",
@@ -64,17 +64,17 @@
         "veh_button": "[E] - Fahrzeuge",
         "elevator_roof": "[E] - Benutze Aufzug aufs Dach",
         "elevator_main": "[E] - Benutze Aufzug runter",
-        "el_roof": "Take the elevator to the roof",
-        "el_main": "Take the elevator to the main floor",
+        "el_roof": "Mit dem Aufzug aufs Dach fahren",
+        "el_main": "Mit dem Aufzug ins Erdgeschoss fahren",
         "call_doc": "[E] - Arzt rufen",
         "call": "Rufe",
         "check_in": "[E] - Einchecken",
         "check": "Einchecken",
         "lie_bed": "[E] - Um ins Bett zu legen",
-        "bed": "Lay in bed",
+        "bed": "Ins Bett legen",
         "put_bed": "Bürger ins Bett legen",
         "bed_out": "[E] - Um aus dem Bett zu steigen..",
-        "alert": "Alert!"
+        "alert": "Alarm!"
     },
     "progress": {
         "ifaks": "Benutze Erste-Hilfe-Kasten...",

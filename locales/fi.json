@@ -20,7 +20,7 @@
         "civ_died": "Siviili on kuollut",
         "civ_down": "Siviili on tajuton",
         "civ_call": "Siviilipuhelu",
-        "ems_down": "Doctor %s Down",
+        "ems_down": "Lääkäri %s on tajuton",
         "respawn_txt": "Teholle pääsy: ~r~%s~s~ sekuntia",
         "respawn_revive": "Pidä [~r~E~s~] pohjassa  %s sekunnin ajan päästäksesi teholle hintaan $~r~%s~s~",
         "bleed_out": "Vuodat kuiviin ~r~%s~s~ sekunnin kuluttua",
@@ -51,7 +51,7 @@
     },
     "menu": {
         "amb_vehicles": "Ajoneuvot",
-        "status": "Health Status"
+        "status": "Terveydentila"
     },
     "text": {
         "pstash_button": "[E] - Henkilökohtainen kaappi",
@@ -64,17 +64,17 @@
         "veh_button": "[E] - Ajoneuvot",
         "elevator_roof": "[E] - Ota hissi katolle",
         "elevator_main": "[E] - Ota hissi alas",
-        "el_roof": "Take the elevator to the roof",
-        "el_main": "Take the elevator to the main floor",
+        "el_roof": "Ota hissi katolle",
+        "el_main": "Ota hissi pääkerrokseen",
         "call_doc": "[E] - Kutsu paikalle henkilökunta",
         "call": "Kutsu",
         "check_in": "[E] - Mene hoitoon",
         "check": "Hoito",
         "lie_bed": "[E] - Makaa sängyssä",
-        "bed": "Lay in bed",
+        "bed": "Makaa sängyssä",
         "put_bed": "Aseta kansalainen sänkyyn",
         "bed_out": "[E] - Nouse ylös sängystä..",
-        "alert": "Alert!"
+        "alert": "Hälytys!"
     },
     "progress": {
         "ifaks": "Syödään lääkkeitä...",

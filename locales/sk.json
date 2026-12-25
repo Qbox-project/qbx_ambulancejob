@@ -20,7 +20,7 @@
         "civ_died": "Civilista zomrel",
         "civ_down": "Civilista v bezvedomí",
         "civ_call": "Hovor od civilistu",
-        "ems_down": "Doctor %s Down",
+        "ems_down": "Doktor %s v bezvedomí",
         "respawn_txt": "RESPAWN O: ~r~%s~s~ SEKÚND",
         "respawn_revive": "DRŽ [~r~E~s~] NA %s SEKÚND, PRE RESPAWN ZA $~r~%s~s~",
         "bleed_out": "VYKRVÁCAŠ O: ~r~%s~s~ SEKÚND",
@@ -51,30 +51,30 @@
     },
     "menu": {
         "amb_vehicles": "Nemocničné vozidlá",
-        "status": "Health Status"
+        "status": "Zdravotný stav"
     },
     "text": {
         "pstash_button": "[E] - Osobné úložisko",
         "pstash": "Osobné úložisko",
         "onduty_button": "[E] - Ísť do služby",
         "offduty_button": "[E] - Ísť mimo službu",
-        "duty": "On/Off Duty",
+        "duty": "Začať/Ukončiť službu",
         "armory_button": "[E] - Zbrojnica",
         "armory": "Zbrojnica",
         "veh_button": "[E] - Vozidlá",
         "elevator_roof": "[E] - Ísť na strechu pomocou výťahu",
         "elevator_main": "[E] - Ísť výťahom dole",
-        "el_roof": "Take the elevator to the roof",
-        "el_main": "Take the elevator to the main floor",
+        "el_roof": "Ísť výťahom na strechu",
+        "el_main": "Ísť výťahom na hlavné poschodie",
         "call_doc": "[E] - Zavolať doktora",
         "call": "Zavolať",
         "check_in": "[E] - Prihlásiť sa",
         "check": "Prihlásiť sa",
         "lie_bed": "[E] - Ľahnutie na postel",
-        "bed": "Lay in bed",
+        "bed": "Ľahnúť si do postele",
         "put_bed": "Umiestnite občana do postele",
         "bed_out": "[E] - Vstatie z postele..",
-        "alert": "Alert!"
+        "alert": "Upozornenie!"
     },
     "progress": {
         "ifaks": "Vyberáš lekárničku...",
