@@ -308,6 +308,8 @@ local function respawn(src)
 	local bedIndex = getOpenBed(closestHospital)
 	if not bedIndex then
 		exports.qbx_core:Notify(src, locale('error.beds_taken'), 'error')
+		-- Lets qbx_medical offer the respawn again.
+		CancelEvent()
 		return
 	end
 	if not reserveBed(src, closestHospital, bedIndex) then return end
