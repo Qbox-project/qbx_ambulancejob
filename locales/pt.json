@@ -41,7 +41,8 @@
         "message_sent": "Mensagem a ser enviada",
         "check_health": "Verificar a Saúde de Paciente",
         "heal_player": "Curar um Paciente",
-        "revive_player": "Reviver um Paciente"
+        "revive_player": "Reviver um Paciente",
+        "dr_alert": "O médico já foi notificado"
     },
     "mail": {
         "sender": "Hospita Pillbox",

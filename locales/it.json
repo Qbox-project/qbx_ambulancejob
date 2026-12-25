@@ -41,7 +41,8 @@
         "message_sent": "Messaggio inviato",
         "check_health": "Controlla la salute di un giocatore",
         "heal_player": "Guarisci giocatore",
-        "revive_player": "Rianima giocatore"
+        "revive_player": "Rianima giocatore",
+        "dr_alert": "Il medico è già stato avvisato"
     },
     "mail": {
         "sender": "Pillbox Hospital",

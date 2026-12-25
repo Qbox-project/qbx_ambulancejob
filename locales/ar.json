@@ -41,7 +41,8 @@
         "message_sent": "سيتم إرسال الرسالة",
         "check_health": "تحقق من صحة اللاعبين",
         "heal_player": "مساعدة شخص",
-        "revive_player": "إحياء شخص"
+        "revive_player": "إحياء شخص",
+        "dr_alert": "تم إبلاغ الطبيب بالفعل"
     },
     "mail": {
         "sender": "مستشفى بيلبوكس",
@@ -50,7 +51,8 @@
     },
     "menu": {
         "amb_vehicles": "سيارات المستشفى",
-        "close": "⬅ اغلاق"
+        "close": "⬅ اغلاق",
+        "status": "الحالة الصحية"
     },
     "text": {
         "pstash_button": "[E] - ﺔﻴﺼﺨﺸﻟﺍ ﺔﻧﺰﺨﻟﺍ",

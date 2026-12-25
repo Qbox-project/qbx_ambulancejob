@@ -41,7 +41,8 @@
         "message_sent": "Tin nhắn sẽ được gửi",
         "check_health": "Kiểm tra tình trạng sức khỏe",
         "heal_player": "Hồi máu",
-        "revive_player": "Hồi sinh"
+        "revive_player": "Hồi sinh",
+        "dr_alert": "Bác sĩ đã được thông báo rồi"
     },
     "mail": {
         "sender": "Bệnh Viện",
