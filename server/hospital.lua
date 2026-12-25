@@ -17,6 +17,9 @@ local paidRespawns = {}
 ---@type table<string, table<number, boolean | number>>
 local hospitalBedsTaken = {}
 
+---@type table<number, number> game time at which a player got their bed
+local bedReservedAt = {}
+
 for hospitalName, hospital in pairs(sharedConfig.locations.hospitals) do
 	hospitalBedsTaken[hospitalName] = {}
 	for i = 1, #hospital.beds do
@@ -65,6 +68,7 @@ end
 
 local function clearPlayerBed(source)
 	hospitalTreatments[source] = nil
+	bedReservedAt[source] = nil
 	local hospitalName, bedIndex = isPlayerInBed(source)
 	if hospitalName then hospitalBedsTaken[hospitalName][bedIndex] = false end
 end
@@ -73,6 +77,7 @@ local function reserveBed(source, hospitalName, bedIndex)
 	if not Player(source).state.isLoggedIn or isPlayerInBed(source) or hospitalBedsTaken[hospitalName][bedIndex] then return false end
 
 	hospitalBedsTaken[hospitalName][bedIndex] = source
+	bedReservedAt[source] = GetGameTimer()
 	SetTimeout(15000, function()
 		local _, bed = getHospitalBed(hospitalName, bedIndex)
 		if hospitalBedsTaken[hospitalName][bedIndex] == source and not isPlayerNearCoords(source, bed.coords, 3.0) then
@@ -307,7 +312,12 @@ local function respawn(src)
 		end
 	end
 
-	clearPlayerBed(src)
+	if isPlayerInBed(src) then
+		-- A new reservation is a patient on the way into the bed, an older one is a leftover.
+		if GetGameTimer() - bedReservedAt[src] < 15000 then CancelEvent() return end
+		clearPlayerBed(src)
+	end
+
 	local bedIndex = getOpenBed(closestHospital)
 	if not bedIndex then
 		exports.qbx_core:Notify(src, locale('error.beds_taken'), 'error')
