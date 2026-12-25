@@ -11,6 +11,9 @@ local spawnedVehicles = {}
 local vehiclesSpawning = {}
 local hospitalTreatments = {}
 
+---@type table<string, true> citizen ids that already paid for the respawn of their current death
+local paidRespawns = {}
+
 ---@type table<string, table<number, boolean | number>>
 local hospitalBedsTaken = {}
 
@@ -313,10 +316,15 @@ local function respawn(src)
 		return
 	end
 	if not reserveBed(src, closestHospital, bedIndex) then return end
-	billPlayer(src)
 	hospitalTreatments[src] = GetGameTimer() + clientConfig.aiHealTimer * 1000
 	TriggerClientEvent('qbx_ambulancejob:client:checkedIn', src, closestHospital, bedIndex)
 
+	-- A patient who left during the treatment is still dead at the next login.
+	local citizenId = player.PlayerData.citizenid
+	if paidRespawns[citizenId] then return end
+	paidRespawns[citizenId] = true
+
+	billPlayer(src)
 	if config.wipeInvOnRespawn then
 		wipeInventory(src)
 	end
@@ -325,6 +333,12 @@ end
 AddEventHandler('qbx_medical:server:playerRespawned', respawn)
 
 AddEventHandler('QBCore:Server:OnPlayerUnload', clearPlayerBed)
+
+AddEventHandler('qbx_core:server:onSetMetaData', function(metadata, _, value, src)
+	if metadata ~= 'isdead' or value then return end
+	local player = exports.qbx_core:GetPlayer(src)
+	if player then paidRespawns[player.PlayerData.citizenid] = nil end
+end)
 
 AddEventHandler('onResourceStop', function(resourceName)
 	if resourceName ~= GetCurrentResourceName() or GetResourceState('qbx_medical') ~= 'started' then return end
