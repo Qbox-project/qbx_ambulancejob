@@ -1,6 +1,13 @@
 local sharedConfig = require 'config.shared'
+local alertCooldown = 30000
 
 ---@alias source number
+
+---@type table<number, number> time of the last automatic alert about a player
+local lastAlerts = {}
+
+---@type table<string, true> citizen ids whose current death was already reported
+local reportedDeaths = {}
 
 local function arePlayersNearby(source, targetSource, maxDistance)
 	if type(source) ~= 'number' or type(targetSource) ~= 'number' then return false end
@@ -62,6 +69,7 @@ end)
 RegisterNetEvent('qbx_medical:server:onPlayerLaststand', function()
 	if GetInvokingResource() then return end
 	local src = source
+	lastAlerts[src] = GetGameTimer()
 	alertAmbulance(src, locale('info.civ_down'))
 end)
 
@@ -206,10 +214,36 @@ exports.qbx_core:CreateUseableItem('firstaid', function(source, item)
 	triggerItemEventOnPlayer(source, item, 'hospital:client:UseFirstAid')
 end)
 
-RegisterNetEvent('qbx_medical:server:playerDied', function()
+local function onPlayerDied()
 	if GetInvokingResource() then return end
 	local src = source
+	-- The death state is sent separately and can arrive after this event.
+	Wait(500)
+
+	local player = exports.qbx_core:GetPlayer(src)
+	if not player or not player.PlayerData.metadata.isdead then return end
+
+	local citizenId = player.PlayerData.citizenid
+	if reportedDeaths[citizenId] then return end
+	reportedDeaths[citizenId] = true
+
+	local now = GetGameTimer()
+	if lastAlerts[src] and now - lastAlerts[src] < alertCooldown then return end
+	lastAlerts[src] = now
 	alertAmbulance(src, locale('info.civ_died'))
+end
+
+RegisterNetEvent('qbx_medical:server:onPlayerDied', onPlayerDied)
+RegisterNetEvent('qbx_medical:server:playerDied', onPlayerDied)
+
+AddEventHandler('qbx_core:server:onSetMetaData', function(metadata, _, value, src)
+	if metadata ~= 'isdead' or value then return end
+	local player = exports.qbx_core:GetPlayer(src)
+	if player then reportedDeaths[player.PlayerData.citizenid] = nil end
+end)
+
+AddEventHandler('playerDropped', function()
+	lastAlerts[source] = nil
 end)
 
 AddEventHandler('onResourceStart', function(resource)
