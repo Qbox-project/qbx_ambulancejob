@@ -70,6 +70,7 @@ RegisterNetEvent('hospital:client:SendBillEmail', function(amount)
     if GetInvokingResource() then return end
     SetTimeout(math.random(2500, 4000), function()
         local charInfo = QBX.PlayerData.charinfo
+        if not charInfo then return end
         local gender = charInfo.gender == 1 and locale('info.mrs') or locale('info.mr')
         TriggerServerEvent('qb-phone:server:sendNewMail', {
             sender = locale('mail.sender'),
