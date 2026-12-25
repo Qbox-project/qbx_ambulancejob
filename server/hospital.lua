@@ -67,7 +67,7 @@ local function clearPlayerBed(source)
 end
 
 local function reserveBed(source, hospitalName, bedIndex)
-	if isPlayerInBed(source) or hospitalBedsTaken[hospitalName][bedIndex] then return false end
+	if not Player(source).state.isLoggedIn or isPlayerInBed(source) or hospitalBedsTaken[hospitalName][bedIndex] then return false end
 
 	hospitalBedsTaken[hospitalName][bedIndex] = source
 	SetTimeout(15000, function()
@@ -321,6 +321,16 @@ local function respawn(src)
 end
 
 AddEventHandler('qbx_medical:server:playerRespawned', respawn)
+
+AddEventHandler('QBCore:Server:OnPlayerUnload', clearPlayerBed)
+
+AddEventHandler('onResourceStop', function(resourceName)
+	if resourceName ~= GetCurrentResourceName() or GetResourceState('qbx_medical') ~= 'started' then return end
+
+	for playerId in pairs(hospitalTreatments) do
+		exports.qbx_medical:Revive(playerId)
+	end
+end)
 
 AddEventHandler('playerDropped', function()
 	clearPlayerBed(source)
