@@ -198,7 +198,8 @@ lib.callback.register('qbx_ambulancejob:server:spawnVehicle', function(source, v
 	vehiclesSpawning[source] = nil
 	if not success then lib.print.error(netId) return end
 	if not netId or not veh or veh == 0 then return end
-	if exports.qbx_core:GetPlayer(source) ~= player then
+	local currentPlayer = exports.qbx_core:GetPlayer(source)
+	if not currentPlayer or currentPlayer.PlayerData.citizenid ~= player.PlayerData.citizenid then
 		DeleteEntity(veh)
 		return
 	end
