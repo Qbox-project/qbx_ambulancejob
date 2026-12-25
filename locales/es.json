@@ -20,7 +20,7 @@
         "civ_died": "Civil muerto",
         "civ_down": "Civil caído",
         "civ_call": "Llamada de civil",
-        "ems_down": "Doctor %s Down",
+        "ems_down": "Doctor %s caído",
         "respawn_txt": "REAPARECERAS EN %s SEGUNDOS",
         "respawn_revive": "MANTÉN [E] DURANTE %s SEGUNDOS PARA SER REVIVIDO POR %s",
         "bleed_out": "TE DESANGRARAS EN %s SEGUNDOS",
@@ -65,7 +65,7 @@
         "elevator_roof": "[E] - Tomar el elevador al último piso",
         "elevator_main": "[E] - Tomar el elevador hacía abajo",
         "el_roof": "Tomar el elevador al último piso",
-        "el_main": "Take the elevator to the main floor",
+        "el_main": "Tomar el elevador al piso principal",
         "call_doc": "[E] - Llamar doctor",
         "call": "Llamar",
         "check_in": "[E] Hacer check-in",
@@ -74,7 +74,7 @@
         "bed": "Acostarse en la cama",
         "put_bed": "Acostar al ciudadano en la cama",
         "bed_out": "[E] - Para salir de la cama..",
-        "alert": "Alert!"
+        "alert": "¡Alerta!"
     },
     "progress": {
         "ifaks": "Tomando ifaks...",
