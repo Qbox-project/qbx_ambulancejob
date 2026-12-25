@@ -57,7 +57,7 @@
         "pstash_button": "[E] - Henkilökohtainen kaappi",
         "pstash": "Henkilökohtainen kaappi",
         "onduty_button": "[E] - Astu vuoroon",
-        "offduty_button": "~r~E~w~ - Astu pois vuorosta",
+        "offduty_button": "[E] - Astu pois vuorosta",
         "duty": "Vuoroon/pois vuorosta",
         "armory_button": "[E] - Varasto",
         "armory": "Varasto",
