@@ -41,7 +41,8 @@
         "message_sent": "Správa na odoslanie",
         "check_health": "Skontrolujte zdravie hráčov",
         "heal_player": "Uzdraviť hráča",
-        "revive_player": "Oživiť hráča"
+        "revive_player": "Oživiť hráča",
+        "dr_alert": "Doktor už bol upovedomený"
     },
     "mail": {
         "sender": "Nemocnica Pillbox",
