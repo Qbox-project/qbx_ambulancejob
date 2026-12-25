@@ -47,7 +47,7 @@
     "mail": {
         "sender": "Pillbox Sjukhus",
         "subject": "Sjukkostnad",
-        "message": "${firstname} ${lastname},<br /><br />Du har fått ett mail med kostnaderna för det senaste sjukhusbesöket.<br />De slutliga kostnaderna: <strong>$%skr</strong><br /><br />MVH Region Los Santos!"
+        "message": "%s %s,<br /><br />Du har fått ett mail med kostnaderna för det senaste sjukhusbesöket.<br />De slutliga kostnaderna: <strong>%s kr</strong><br /><br />MVH Region Los Santos!"
     },
     "menu": {
         "amb_vehicles": "Fordon",
